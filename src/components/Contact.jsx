@@ -6,18 +6,37 @@ import right_arrow_white from "../assets/right-arrow-white.png";
 const Contact = () => {
   const [result, setResult] = useState("");
 
-  const onSubmit = async (event) => {
-    event.preventDefault();
-    const hCaptcha = event.target.querySelector('textarea[name=h-captcha-response]')?.value;
-    if (!hCaptcha) { setResult("Please fill out captcha field"); return; }
-    setResult("Sending...");
-    const formData = new FormData(event.target);
-    formData.append("access_key", import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || ""); // moved to env
+const onSubmit = async (event) => {
+  event.preventDefault();
 
-    const res = await fetch("https://api.web3forms.com/submit", { method: "POST", body: formData }).then((r) => r.json());
-    if (res.success) { setResult("Thanks! I’ll get back to you shortly."); event.target.reset(); }
-    else { setResult(res.message || "Something went wrong."); }
-  };
+  // read token injected by hCaptcha
+  const token = event.target.querySelector('textarea[name="h-captcha-response"]')?.value;
+
+  if (!token) { setResult("Please fill out captcha field"); return; }
+
+  // also guard for missing access key (env not set)
+  const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "";
+  if (!accessKey) { setResult("Missing Web3Forms access key on this build."); return; }
+
+  setResult("Sending...");
+
+  const formData = new FormData(event.target);
+  formData.append("access_key", accessKey);
+  formData.append("h-captcha-response", token);     // <- REQUIRED for validation
+
+  // (optional) nicer email sender info
+  formData.append("from_name", event.target.name?.value || "");
+  formData.append("from_email", event.target.email?.value || "");
+
+  const res = await fetch("https://api.web3forms.com/submit", {
+    method: "POST",
+    body: formData
+  }).then(r => r.json());
+
+  if (res.success) { setResult("Thanks! I’ll get back to you shortly."); event.target.reset(); }
+  else { setResult(res.message || "Something went wrong."); }
+};
+
 
   // hCaptcha loader
   function CaptchaLoader() {
