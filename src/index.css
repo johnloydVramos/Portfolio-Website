@@ -1,0 +1,44 @@
+/* src/index.css */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ---- Custom keyframes for micro-animations ---- */
+@keyframes floatY { 0%{transform:translateY(0)} 50%{transform:translateY(-6px)} 100%{transform:translateY(0)} }
+@keyframes blob {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(10px, -12px) scale(1.05); }
+  66% { transform: translate(-8px, 8px) scale(0.98); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* helpers */
+.floatY { animation: floatY 6s ease-in-out infinite; }
+.blob   { animation: blob 12s ease-in-out infinite; }
+
+.shimmer {
+  background: linear-gradient(90deg, rgba(255,255,255,0) 0%,
+    rgba(255,255,255,.4) 50%, rgba(255,255,255,0) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+}
+
+/* nicer focus outline */
+:focus-visible { outline: 2px solid theme('colors.purple.500'); outline-offset: 2px; }
+
+/* reserve space for the fixed navbar */
+:root { --nav-h: 64px; }          /* sensible default */
+.nav-spacer { padding-top: var(--nav-h); }
+
+/* make anchor jumps (e.g., #about) avoid the navbar */
+.section-anchor { scroll-margin-top: calc(var(--nav-h) + 8px); }
+html { scroll-padding-top: calc(var(--nav-h) + 8px); }
+
+/* hide horizontal scrollbar on mobile carousels */
+.hide-scroll::-webkit-scrollbar { display: none; }
+.hide-scroll { -ms-overflow-style: none; scrollbar-width: none; }
+
