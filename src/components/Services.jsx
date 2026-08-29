@@ -75,17 +75,26 @@ const Services = () => {
         viewport={{ once: true, amount: 0.25 }}
         className="grid grid-cols-auto gap-6 my-10"
       >
-        {services.map((s) => (
+        {services.map((s, i) => (
           <motion.div
             key={s.title}
             variants={card}
-            whileHover={{ y: -6, rotate: 0.001 }}   // tiny lift; rotate fixes subpixel jitter
+            whileHover={{ y: -8 }}
             whileTap={{ scale: 0.98 }}
-            className="border border-gray-300 rounded-2xl px-8 py-12 transition
-                       dark:border-white/20 hover:bg-lightHover dark:hover:bg-darkHover
-                       hover:shadow-black dark:hover:shadow-white"
+            className="group relative overflow-hidden border border-gray-300 rounded-2xl px-8 py-12 transition-all duration-300
+                       dark:border-white/20 hover:border-purple-400 dark:hover:border-purple-400/60
+                       hover:shadow-xl hover:shadow-purple-500/15"
           >
-            <img src={s.icon} alt="" className="w-10" />
+            {/* accent glow on hover */}
+            <div className="pointer-events-none absolute -inset-px opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-purple-500/10 via-transparent to-fuchsia-500/10" />
+
+            <span className="absolute top-6 right-7 text-4xl font-Ovo opacity-10 select-none">
+              {String(i + 1).padStart(2, "0")}
+            </span>
+
+            <div className="relative w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-purple-500/10 to-fuchsia-500/10 dark:from-purple-400/15 dark:to-fuchsia-400/15 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3">
+              <img src={s.icon} alt="" className="w-6" />
+            </div>
             <h3 className="text-lg my-4 text-gray-700 dark:text-white">{s.title}</h3>
 
             {/* animated highlight chips */}
@@ -96,7 +105,7 @@ const Services = () => {
                   variants={chip}
                   whileHover={{ y: -2 }}
                   className="text-xs px-3 py-1 rounded-full border border-gray-300 dark:border-white/30
-                             text-gray-700 dark:text-white/90"
+                             text-gray-700 dark:text-white/90 transition-colors hover:border-purple-400 hover:text-purple-600 dark:hover:text-purple-300"
                 >
                   {h}
                 </motion.span>

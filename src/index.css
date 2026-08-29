@@ -30,6 +30,20 @@
 /* nicer focus outline */
 :focus-visible { outline: 2px solid theme('colors.purple.500'); outline-offset: 2px; }
 
+/* branded text selection */
+::selection { background: theme('colors.purple.500' / 30%); color: inherit; }
+
+/* custom scrollbar (webkit + firefox) */
+html { scrollbar-color: theme('colors.purple.400') transparent; scrollbar-width: thin; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, theme('colors.purple.400'), theme('colors.fuchsia.500'));
+  border-radius: 999px;
+  border: 2px solid transparent;
+}
+::-webkit-scrollbar-thumb:hover { background: theme('colors.purple.500'); }
+
 /* reserve space for the fixed navbar */
 :root { --nav-h: 64px; }          /* sensible default */
 .nav-spacer { padding-top: var(--nav-h); }

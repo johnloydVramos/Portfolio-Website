@@ -76,9 +76,10 @@ const ProjectCard = ({ work, href, onOpen, className = "" }) => {
     <Wrapper
       {...wrapperProps}
       className={[
-        "group block relative rounded-xl overflow-hidden bg-gray-100 aspect-[4/3]",
+        "group block relative w-full rounded-xl overflow-hidden bg-gray-100 aspect-[4/3]",
         "focus:outline-none focus:ring-2 focus:ring-purple-500",
-        "ring-1 ring-black/5 shadow-sm", // subtle structure
+        "ring-1 ring-black/5 shadow-sm transition-all duration-300",
+        "hover:shadow-xl hover:shadow-purple-500/15 hover:ring-purple-500/30",
         className,
       ].join(" ")}
       aria-label={`${title}${category ? ` — ${category}` : ""}`}
@@ -107,6 +108,26 @@ const ProjectCard = ({ work, href, onOpen, className = "" }) => {
         "
       />
 
+      {/* Hover reveal: gradient wash + "View Details" cue */}
+      <div
+        className="
+          pointer-events-none absolute inset-0 flex items-center justify-center
+          bg-gradient-to-br from-purple-600/0 to-fuchsia-600/0
+          group-hover:from-purple-600/40 group-hover:to-fuchsia-600/30
+          opacity-0 group-hover:opacity-100 transition-opacity duration-300
+        "
+      >
+        <span
+          className="
+            translate-y-2 opacity-0 group-hover:translate-y-0 group-hover:opacity-100
+            transition-all duration-300 delay-75
+            px-4 py-2 rounded-full bg-white/90 text-black text-sm font-medium shadow-lg
+          "
+        >
+          View Details
+        </span>
+      </div>
+
       {/* Meta */}
       <div className="absolute left-4 right-4 bottom-4 flex items-center justify-between text-white">
         <div className="min-w-0">
@@ -119,7 +140,7 @@ const ProjectCard = ({ work, href, onOpen, className = "" }) => {
             </p>
           )}
         </div>
-        <span className="grid place-items-center w-9 h-9 rounded-full bg-white text-black shadow transition-transform group-hover:-translate-y-0.5">
+        <span className="grid place-items-center w-9 h-9 rounded-full bg-white text-black shadow transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:rotate-45">
           <img src={send_icon} alt="" className="w-5" />
         </span>
       </div>
