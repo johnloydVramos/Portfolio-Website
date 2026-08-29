@@ -1,11 +1,13 @@
 // src/components/Work.jsx
-import React from "react";
+import React, { useState } from "react";
 import { motion } from "framer-motion";
 import { workData } from "../data/workData";
 import ProjectCard from "./ProjectCard";
+import ProjectModal from "./ProjectModal";
 
 const Work = () => {
   const latestWorks = workData.slice(0, 4);
+  const [modalData, setModalData] = useState(null);
 
   const container = {
     hidden: { opacity: 0 },
@@ -18,11 +20,32 @@ const Work = () => {
 
   return (
     <section id="work" className="w-full px-[12%] py-10 scroll-mt-20">
-      <h4 className="text-center mb-2 text-lg font-Ovo">My portfolio</h4>
-      <h2 className="text-center text-5xl font-Ovo">My latest work</h2>
-      <p className="text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo">
+      <motion.h4
+        initial={{ opacity: 0, y: 8 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        className="text-center mb-2 text-lg font-Ovo"
+      >
+        My portfolio
+      </motion.h4>
+      <motion.h2
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.05 }}
+        className="text-center text-5xl font-Ovo"
+      >
+        My latest work
+      </motion.h2>
+      <motion.p
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ delay: 0.1 }}
+        className="text-center max-w-2xl mx-auto mt-5 mb-12 font-Ovo"
+      >
         Welcome to my web development portfolio! Explore projects showcasing my front‑end expertise.
-      </p>
+      </motion.p>
 
       <motion.div
         variants={container}
@@ -33,19 +56,25 @@ const Work = () => {
       >
         {latestWorks.map((work) => (
           <motion.div key={work.id} variants={card} whileHover={{ y: -6, rotate: 0.001 }}>
-            <ProjectCard work={work} />
+            <ProjectCard work={work} onOpen={setModalData} />
           </motion.div>
         ))}
       </motion.div>
 
       {/* Show More */}
-      <a
+      <motion.a
         href="/portfolio"
-        className="w-max flex items-center justify-center gap-2 text-gray-700 border-[0.5px] border-gray-700 rounded-full py-3 px-10 mx-auto my-16 hover:bg-lightHover duration-500 dark:text-white dark:border-white dark:hover:bg-darkHover"
+        initial={{ opacity: 0, y: 10 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        whileHover={{ scale: 1.05 }}
+        whileTap={{ scale: 0.97 }}
+        className="w-max flex items-center justify-center gap-2 text-gray-700 border-[0.5px] border-gray-700 rounded-full py-3 px-10 mx-auto my-16 hover:bg-lightHover hover:border-purple-500 hover:shadow-lg hover:shadow-purple-500/20 duration-300 dark:text-white dark:border-white dark:hover:bg-darkHover"
       >
         Show more
-  
-      </a>
+      </motion.a>
+
+      <ProjectModal work={modalData} onClose={() => setModalData(null)} />
     </section>
   );
 };

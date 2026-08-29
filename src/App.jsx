@@ -10,6 +10,7 @@ import About from "./components/About";
 import Header from "./components/Header";
 import Navbar from "./components/Navbar";
 import PortfolioPage from "./components/PortfolioPage";
+import BackToTop from "./components/BackToTop";
 
 const App = () => {
   return (
@@ -36,6 +37,7 @@ const App = () => {
       </main>
       {/* Global footer for all routes */}
       <Footer />
+      <BackToTop />
     </Router>
   );
 };

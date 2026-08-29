@@ -1,6 +1,6 @@
 // src/components/Navbar.jsx
-import React, { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
+import React, { useEffect, useRef, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import logo_light from "../assets/logolight.png";
 import logo_dark from "../assets/logo2dark.png";
 import header_bg_color from "../assets/header-bg-color.png";
@@ -14,12 +14,18 @@ import close_black from "../assets/close-black.png";
 import close_white from "../assets/close-white.png";
 
 const Navbar = () => {
-  const sideMenuRef = useRef();
   const navRef = useRef();
   const navLinkRef = useRef();
+  const [menuOpen, setMenuOpen] = useState(false);
 
-  const openMenu = () => { sideMenuRef.current.style.transform = "translateX(-16rem)"; };
-  const closeMenu = () => { sideMenuRef.current.style.transform = "translateX(16rem)"; };
+  const openMenu = () => setMenuOpen(true);
+  const closeMenu = () => setMenuOpen(false);
+
+  useEffect(() => {
+    const onKey = (e) => e.key === "Escape" && closeMenu();
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
 
   const toggleTheme = () => {
     document.documentElement.classList.toggle("dark");
@@ -110,21 +116,45 @@ useEffect(() => {
           </button>
         </div>
 
-        {/* Mobile drawer (keeps your behavior) */}
-        <ul
-          ref={sideMenuRef}
-          className="flex md:hidden flex-col gap-4 py-20 px-10 fixed -right-64 top-0 bottom-0 w-64 z-50 h-screen bg-rose-50 transition duration-500 font-Ovo dark:bg-darkHover dark:text-white"
-        >
-          <div className="absolute right-6 top-6" onClick={closeMenu}>
-            <img src={close_black} alt="Close" className="w-5 cursor-pointer dark:hidden" />
-            <img src={close_white} alt="Close" className="w-5 cursor-pointer hidden dark:block" />
-          </div>
-          {menuItems.map((item, i) => (
-            <li key={item}>
-              <a href={hrefFor(item)} onClick={closeMenu} className="block transition hover:text-purple-500">{item}</a>
-            </li>
-          ))}
-        </ul>
+        {/* Mobile drawer */}
+        <AnimatePresence>
+          {menuOpen && (
+            <>
+              <motion.div
+                key="backdrop"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.25 }}
+                className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm md:hidden"
+                onClick={closeMenu}
+              />
+              <motion.ul
+                key="drawer"
+                initial={{ x: "100%" }}
+                animate={{ x: 0 }}
+                exit={{ x: "100%" }}
+                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                className="flex md:hidden flex-col gap-4 py-20 px-10 fixed right-0 top-0 bottom-0 w-64 z-50 h-screen bg-rose-50 font-Ovo dark:bg-darkHover dark:text-white shadow-2xl"
+              >
+                <div className="absolute right-6 top-6 cursor-pointer" onClick={closeMenu}>
+                  <img src={close_black} alt="Close" className="w-5 cursor-pointer dark:hidden" />
+                  <img src={close_white} alt="Close" className="w-5 cursor-pointer hidden dark:block" />
+                </div>
+                {menuItems.map((item, i) => (
+                  <motion.li
+                    key={item}
+                    initial={{ opacity: 0, x: 20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.08 + i * 0.05 }}
+                  >
+                    <a href={hrefFor(item)} onClick={closeMenu} className="block transition hover:text-purple-500 hover:translate-x-1">{item}</a>
+                  </motion.li>
+                ))}
+              </motion.ul>
+            </>
+          )}
+        </AnimatePresence>
       </nav>
     </>
   );
