@@ -181,14 +181,9 @@ const PortfolioPage = () => {
                 )}
 
                 <div className="mt-auto flex items-center gap-3">
-                  <a
-                    href={modalData.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-6 py-2 rounded-full text-white bg-gradient-to-r from-purple-600 to-fuchsia-600 hover:opacity-95 active:scale-[.98] transition"
-                  >
-                    Visit Site
-                  </a>
+                  <span className="px-6 py-2 rounded-full text-gray-600 dark:text-gray-300 border border-gray-400 dark:border-gray-600">
+                    Will show it upon interview
+                  </span>
                   {modalData.repo && (
                     <a
                       href={modalData.repo}
